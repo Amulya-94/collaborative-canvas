@@ -1,0 +1,5 @@
+# Ignore node modules
+node_modules/
+
+# Ignore persistent state file
+drawing-history.json

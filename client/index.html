@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborative Canvas</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <script src="websocket.js"></script>
+
+    <script src="canvas.js"></script>
+</head>
+<body>
+
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome!</h2>
+            <p>Please enter your name to join:</p>
+            <input type="text" id="usernameInput" autocomplete="off" autofocus>
+            <button id="joinBtn">Join</button>
+        </div>
+    </div>
+
+    <h1>Collaborative Canvas</h1>
+
+    <div class="toolbar" id="toolbar">
+        <label for="colorPicker">Color:</label>
+        <input type="color" id="colorPicker" value="#000000">
+
+        <label for="strokeWidth">Width:</label>
+        <input type="range" id="strokeWidth" min="1" max="50" value="5">
+
+        <button id="penBtn" title="Pen"><i class="fa-solid fa-pen"></i></button>
+        <button id="markerBtn" title="Marker"><i class="fa-solid fa-highlighter"></i></button>
+        <button id="eraserBtn" title="Eraser"><i class="fa-solid fa-eraser"></i></button>
+
+        <button id="clearBtn" title="Clear All"><i class="fa-solid fa-trash-can"></i></button>
+        <button id="undoBtn" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+        <button id="redoBtn" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+        <button id="saveBtn" title="Save as PNG"><i class="fa-solid fa-download"></i></button>
+    </div>
+
+    <div class="main-content">
+        <canvas id="drawingCanvas">
+            Your browser does not support the HTML canvas.
+        </canvas>
+
+        <div class="user-list-container">
+            <h3>Online Users</h3>
+            <ul id="userListUL">
+                </ul>
+        </div>
+    </div>
+
+</body>
+</html>
